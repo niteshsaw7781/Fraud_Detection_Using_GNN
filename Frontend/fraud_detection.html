@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="fraud_detection.css">
+    <title>Fraud Detection</title>
+</head>
+<body>
+    <div class="container">
+        <div class="card-header">
+            <h1>Fraud Detection</h1>
+            <p>Please provide the following details to verify your identity</p>
+        </div>
+        <div class="fraud-form">
+            <label for="securityKey">Security Key:</label>
+            <input type="text" id="securityKey" required>
+
+            <label for="passKey">Passkey:</label>
+            <input type="password" id="passKey" required>
+
+            <button id="submitButton">Submit</button>
+            <p id="attempts-left">Attempts left: 3</p>
+        </div>
+    </div>
+
+    <script src="credentials.js"></script>
+    <script src="fraud_detection.js"></script>
+</body>
+</html>

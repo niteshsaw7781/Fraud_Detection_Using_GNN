@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Options</title>
+    <link rel="stylesheet" href="frontend.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="card-header">
+            <h1>Secure Payment</h1>
+            <p>Choose your payment method and enter details</p>
+        </div>
+        <div class="payment-options">
+            <button class="payment-btn upi" onclick="generateQRCode()">  UPI  </button>
+            <button class="payment-btn netbanking" onclick="showForm('Netbanking')">Netbanking</button>
+            <button class="payment-btn credit" onclick="showForm('Credit Card')">Credit Card</button>
+            <button class="payment-btn debit" onclick="showForm('Debit Card')">Debit Card</button>
+        </div>
+        <div class="form-container" id="form-container">
+            <h2 id="form-title">Payment Details</h2>
+            <div id="qrcode"></div>
+            <form id="payment-form">
+                <!-- Dynamic form fields will be inserted here -->
+            </form>
+            <button id="submit-payment" style="display: none;">Submit Payment</button>
+        </div>
+    </div>
+    <script src="frontend.js"></script>
+</body>
+</html>

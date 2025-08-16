@@ -1,0 +1,179 @@
+/* General Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Arial', sans-serif;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+   /* background: linear-gradient(to bottom right, #9a73c9ac, #c187a9, #ff6f91); */
+   background-image: url('/Frontend/image.webp');
+   background-size: cover; /* or use 'contain' depending on your needs */
+   background-repeat: no-repeat;
+   background-position: center;
+  padding: 20px;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  background-color: rgba(255, 255, 255, 0.21);
+  width: 100%;
+  max-width: 800px;
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.card-header {
+  background: linear-gradient(to right, #73a8e8a9, #61dac084);
+  color: white;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.card-header h1 {
+  font-size: 1.75rem;
+}
+
+.card-header p {
+  font-size: 0.9rem;
+}
+
+/* Responsive Grid Layout for Payment Options */
+.payment-options {
+  display: grid;
+  gap: 10px;
+  padding: 30px;
+  /* background: linear-gradient(45deg, #5799c600, #8d44ad00); */
+  background-color: transparent;
+  justify-content: center;
+}
+
+/* Grid Columns for Different Screen Sizes */
+@media (min-width: 1024px) {
+  /* Four columns on large screens */
+  .payment-options {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* Two columns on medium screens */
+  .payment-options {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .payment-btn {
+    height: 60px; /* Increased height on medium screens */
+  }
+}
+
+@media (max-width: 767px) {
+  /* Single column and center-align on small screens */
+  .payment-options {
+    grid-template-columns: 1fr;
+    justify-content: center;
+    justify-items: center;
+  
+  }
+
+  .payment-btn {
+    width: 100%;
+    max-width: 200px; /* Limit width on smaller screens */
+    height: 50px; /* Increased height on small screens */
+    font-size: 14px;
+  }
+}
+
+.payment-btn {
+  padding: 15px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.payment-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Button Colors */
+.payment-btn.upi { background-color: #27ae60; color: white; }
+.payment-btn.netbanking { background-color: #3498db; color: white; }
+.payment-btn.credit { background-color: #e74c3c; color: white; }
+.payment-btn.debit { background-color: #f39c12; color: white; }
+
+/* Form Container */
+.form-container {
+  padding: 30px;
+  display: none;
+}
+
+.form-container.active {
+  display: block;
+}
+
+#form-title {
+  margin-bottom: 20px;
+  color: #2c3e50;
+}
+
+#payment-form input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #bdc3c7;
+  border-radius: 4px;
+  font-size: 16px;
+}
+
+#submit-payment {
+  background-color: #2ecc71;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s ease;
+}
+
+#submit-payment:hover {
+  background-color: #27ae60;
+}
+
+.full {
+  width: 80px;
+  height: 40px;
+  margin: 1px 200px;
+  text-align: center;
+  font-size: 20px;
+  border-radius: 100px;
+  border: 2px solid rgb(15, 15, 12);
+  background-color: rgb(78, 153, 153);
+}
+
+.full:active {
+  background: #d66a37;
+}
+
+#qrcode {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+#qrcode img {
+  border: 2px solid #3498db;
+  border-radius: 10px;
+  padding: 10px;
+  background-color: white;
+}
